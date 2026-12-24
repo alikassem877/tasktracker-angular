@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { TaskForm } from './tasks/components/task-form/task-form';
+import { TaskList } from './tasks/components/task-list/task-list';
+import { TaskStore } from './tasks/services/task-store';
+import { Priority } from './tasks/models/task.model';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [TaskForm, TaskList],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('tasktracker-angular');
+  readonly store = inject(TaskStore);
+
+  addTask(task: { title: string; priority: Priority }): void {
+    this.store.addTask(task.title, task.priority);
+  }
+
+  setFilter(filter: 'All' | 'Active' | 'Done'): void {
+    this.store.filter.set(filter);
+  }
 }

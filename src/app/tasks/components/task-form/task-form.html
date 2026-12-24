@@ -1,0 +1,31 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label for="title">Task title</label>
+
+  <input
+    id="title"
+    type="text"
+    formControlName="title"
+    maxlength="100"
+    placeholder="Enter a task..."
+  />
+
+  @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+    <p>Title is required.</p>
+  }
+
+  @if (form.controls.title.touched && form.controls.title.hasError('maxlength')) {
+    <p>Title cannot exceed 100 characters.</p>
+  }
+
+  <label for="priority">Priority</label>
+
+  <select id="priority" formControlName="priority">
+    <option value="Low">Low</option>
+    <option value="Medium">Medium</option>
+    <option value="High">High</option>
+  </select>
+
+  <button type="submit" [disabled]="form.invalid">
+    Add task
+  </button>
+</form>

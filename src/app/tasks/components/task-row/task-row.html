@@ -1,0 +1,21 @@
+<div class="task-item">
+  <label>
+    <input
+      type="checkbox"
+      [checked]="task().isCompleted"
+      (change)="onToggle()"
+    />
+
+    <span [class.completed]="task().isCompleted">
+      {{ task().title }}
+    </span>
+  </label>
+
+  <button
+    type="button"
+    (click)="onDelete()"
+    [attr.aria-label]="'Delete ' + task().title"
+  >
+    Delete
+  </button>
+</div>
