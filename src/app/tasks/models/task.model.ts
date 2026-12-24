@@ -1,10 +1,10 @@
-export type Priority = 'Low' | 'Medium' | 'High';
+export const PRIORITIES = ['LOW', 'MEDIUM', 'HIGH'] as const;
+
+export type Priority = (typeof PRIORITIES)[number];
 
 export interface TaskItem {
   id: number;
   title: string;
-  description: string | null;
-  isCompleted: boolean;
-  createdAt: string;
-  priority?: Priority;
+  priority: Priority;
+  done: boolean;
 }

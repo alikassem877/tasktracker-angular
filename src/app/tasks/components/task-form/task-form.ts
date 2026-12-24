@@ -1,6 +1,6 @@
-import { Component, output } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Priority } from '../../models/task.model';
+import { PRIORITIES, Priority } from '../../models/task.model';
 
 @Component({
   selector: 'app-task-form',
@@ -9,13 +9,18 @@ import { Priority } from '../../models/task.model';
   styleUrl: './task-form.css',
 })
 export class TaskForm {
-  private readonly fb = new FormBuilder();
+  private readonly fb = inject(FormBuilder);
+
+  readonly priorities = PRIORITIES;
 
   readonly taskAdded = output<{ title: string; priority: Priority }>();
 
   readonly form = this.fb.nonNullable.group({
-    title: ['', [Validators.required, Validators.maxLength(100)]],
-    priority: ['Medium' as Priority],
+    title: this.fb.nonNullable.control('', [
+      Validators.required,
+      Validators.maxLength(100),
+    ]),
+    priority: this.fb.nonNullable.control<Priority>('MEDIUM'),
   });
 
   onSubmit(): void {
@@ -25,6 +30,6 @@ export class TaskForm {
     }
 
     this.taskAdded.emit(this.form.getRawValue());
-    this.form.reset({ title: '', priority: 'Medium' });
+    this.form.reset({ title: '', priority: 'MEDIUM' });
   }
 }

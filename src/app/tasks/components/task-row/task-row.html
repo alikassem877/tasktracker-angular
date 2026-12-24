@@ -2,14 +2,17 @@
   <label>
     <input
       type="checkbox"
-      [checked]="task().isCompleted"
+      [checked]="task().done"
       (change)="onToggle()"
+      [attr.aria-label]="'Mark ' + task().title + ' as completed'"
     />
 
-    <span [class.completed]="task().isCompleted">
+    <span [class.completed]="task().done">
       {{ task().title }}
     </span>
   </label>
+
+  <span>Priority: {{ task().priority }}</span>
 
   <button
     type="button"

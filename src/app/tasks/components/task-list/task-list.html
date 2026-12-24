@@ -1,13 +1,11 @@
 <div class="task-list">
-  @if (tasks().length > 0) {
-    @for (task of tasks(); track task.id) {
-      <app-task-row
-        [task]="task"
-        (toggled)="toggleTask($event)"
-        (deleted)="deleteTask($event)"
-      />
-    }
-  } @else {
+  @for (task of tasks(); track task.id) {
+    <app-task-row
+      [task]="task"
+      (toggled)="toggleTask($event)"
+      (deleted)="deleteTask($event)"
+    />
+  } @empty {
     <p>No tasks yet. Add your first task!</p>
   }
 </div>

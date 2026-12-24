@@ -7,25 +7,31 @@
     formControlName="title"
     maxlength="100"
     placeholder="Enter a task..."
+    [attr.aria-invalid]="
+      form.controls.title.touched && form.controls.title.invalid
+    "
+    aria-describedby="title-errors"
   />
 
-  @if (form.controls.title.touched && form.controls.title.hasError('required')) {
-    <p>Title is required.</p>
-  }
+  <div id="title-errors">
+    @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+      <p role="alert">Title is required.</p>
+    }
 
-  @if (form.controls.title.touched && form.controls.title.hasError('maxlength')) {
-    <p>Title cannot exceed 100 characters.</p>
-  }
+    @if (form.controls.title.touched && form.controls.title.hasError('maxlength')) {
+      <p role="alert">Title cannot exceed 100 characters.</p>
+    }
+  </div>
 
   <label for="priority">Priority</label>
 
   <select id="priority" formControlName="priority">
-    <option value="Low">Low</option>
-    <option value="Medium">Medium</option>
-    <option value="High">High</option>
+    @for (priority of priorities; track priority) {
+      <option [value]="priority">{{ priority }}</option>
+    }
   </select>
 
-  <button type="submit" [disabled]="form.invalid">
+  <button type="submit">
     Add task
   </button>
 </form>
