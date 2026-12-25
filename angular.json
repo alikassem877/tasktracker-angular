@@ -2,11 +2,12 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "31238d46-c48a-45d2-bf75-45ecfb61c90c"
   },
   "newProjectRoot": "projects",
   "projects": {
-    "tasktracker-angular": {
+    "task-ui-angular": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -27,13 +28,8 @@
             "styles": [
               "src/styles.css"
             ],
-            "server": "src/main.server.ts",
-            "outputMode": "server",
             "security": {
               "allowedHosts": []
-            },
-            "ssr": {
-              "entry": "src/server.ts"
             }
           },
           "configurations": {
@@ -50,7 +46,13 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "with": "src/environments/environment.production.ts",
+                  "replace": "src/environments/environment.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,
@@ -64,10 +66,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "tasktracker-angular:build:production"
+              "buildTarget": "task-ui-angular:build:production"
             },
             "development": {
-              "buildTarget": "tasktracker-angular:build:development"
+              "buildTarget": "task-ui-angular:build:development"
             }
           },
           "defaultConfiguration": "development"
