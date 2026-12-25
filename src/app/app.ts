@@ -1,23 +1,9 @@
-import { Component, inject } from '@angular/core';
-import { TaskForm } from './tasks/components/task-form/task-form';
-import { TaskList } from './tasks/components/task-list/task-list';
-import { TaskStore } from './tasks/services/task-store';
-import { Priority } from './tasks/models/task.model';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [TaskForm, TaskList],
-  templateUrl: './app.html',
-  styleUrl: './app.css',
+  imports: [RouterOutlet],
+  template: '<router-outlet />',
 })
-export class App {
-  readonly store = inject(TaskStore);
-
-  addTask(task: { title: string; priority: Priority }): void {
-    this.store.addTask(task.title, task.priority);
-  }
-
-  setFilter(filter: 'All' | 'Active' | 'Done'): void {
-    this.store.filter.set(filter);
-  }
-}
+export class App {}

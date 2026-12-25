@@ -11,14 +11,6 @@ import { TaskRow } from '../task-row/task-row';
 export class TaskList {
   readonly tasks = input.required<TaskItem[]>();
 
-  readonly taskToggled = output<number>();
+  readonly taskCompleted = output<number>();
   readonly taskDeleted = output<number>();
-
-  toggleTask(id: number): void {
-    this.taskToggled.emit(id);
-  }
-
-  deleteTask(id: number): void {
-    this.taskDeleted.emit(id);
-  }
 }

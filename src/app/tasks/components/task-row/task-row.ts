@@ -10,11 +10,13 @@ import { TaskItem } from '../../models/task.model';
 export class TaskRow {
   readonly task = input.required<TaskItem>();
 
-  readonly toggled = output<number>();
+  readonly completed = output<number>();
   readonly deleted = output<number>();
 
-  onToggle(): void {
-    this.toggled.emit(this.task().id);
+  onComplete(): void {
+    if (!this.task().done) {
+      this.completed.emit(this.task().id);
+    }
   }
 
   onDelete(): void {

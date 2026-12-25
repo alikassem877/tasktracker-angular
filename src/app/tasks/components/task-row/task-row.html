@@ -1,24 +1,42 @@
-<div class="task-item">
-  <label>
+
+<article class="task-item" [class.is-completed]="task().done">
+  <label class="task-main">
     <input
+      class="task-checkbox"
       type="checkbox"
       [checked]="task().done"
-      (change)="onToggle()"
+      [disabled]="task().done"
+      (change)="onComplete()"
       [attr.aria-label]="'Mark ' + task().title + ' as completed'"
     />
 
-    <span [class.completed]="task().done">
+    <span class="task-title">
       {{ task().title }}
     </span>
   </label>
 
-  <span>Priority: {{ task().priority }}</span>
+  <div class="task-actions">
+    <span
+      class="priority-badge"
+      [class.priority-low]="task().priority === 'LOW'"
+      [class.priority-medium]="task().priority === 'MEDIUM'"
+      [class.priority-high]="task().priority === 'HIGH'"
+    >
+      {{ task().priority }}
+    </span>
 
-  <button
-    type="button"
-    (click)="onDelete()"
-    [attr.aria-label]="'Delete ' + task().title"
-  >
-    Delete
-  </button>
-</div>
+    @if (task().done) {
+      <span class="completed-badge">Completed</span>
+    }
+
+    <button
+      class="delete-button"
+      type="button"
+      (click)="onDelete()"
+      [attr.aria-label]="'Delete ' + task().title"
+      title="Delete task"
+    >
+      ×
+    </button>
+  </div>
+</article>
